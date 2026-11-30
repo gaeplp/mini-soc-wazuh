@@ -1,15 +1,21 @@
 # Plan de reprise — Agent Wazuh de SOC-WIN11
 
-## Situation actuelle
+## Situation initiale et résultat de la reprise
 
 L’agent Wazuh est installé sur `SOC-WIN11` (`192.168.100.20`).
 Le service `WazuhSvc` a été observé à l’état `Running`, avec un
 démarrage `Automatic`.
 
-L’enrôlement auprès de `SOC-WAZUH` (`192.168.100.10`) et la remontée
-d’alertes Windows ne sont pas encore confirmés. Lors d’un contrôle,
-le journal de l’agent indiquait que le service d’enrôlement à
-`192.168.100.10:1515` était inaccessible alors que le serveur était arrêté.
+Lors d’un premier contrôle, l’enrôlement auprès de `SOC-WAZUH`
+(`192.168.100.10`) et la remontée d’alertes Windows n’étaient pas
+encore confirmés. Le journal de l’agent indiquait que le service
+d’enrôlement à `192.168.100.10:1515` était inaccessible alors que
+le serveur était arrêté.
+
+**État après reprise :** `SOC-WIN11` a depuis été observé `active`
+dans Wazuh et des alertes Windows ont été reçues. Voir le
+[déploiement de SOC-WIN11](deploiement-soc-win11.md). Ce plan
+conserve le diagnostic initial ; il ne décrit plus un blocage en cours.
 
 ## Contrainte matérielle
 
