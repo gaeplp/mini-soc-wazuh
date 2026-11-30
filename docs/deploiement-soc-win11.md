@@ -45,23 +45,29 @@ Après l’ajout de cette règle, le ping depuis l’hôte vers la VM a réussi 
 
 ## État de la supervision
 
-L’agent Wazuh Windows a été installé sur `SOC-WIN11`. Le service
-`WazuhSvc` a été vérifié à l’état `Running`, avec un démarrage
-`Automatic`.
+L’agent Wazuh Windows est installé sur `SOC-WIN11`. Le service `WazuhSvc`
+a été vérifié à l’état `Running`, avec un démarrage `Automatic`.
 
-Lors de cette vérification, `SOC-WAZUH` était arrêté : le journal de
-l’agent indiquait une impossibilité de joindre le service d’enrôlement
-à `192.168.100.10:1515`. L’installation et le fonctionnement local du
-service sont donc confirmés, mais l’enrôlement et la remontée d’alertes
-Windows ne sont pas encore démontrés.
+Le 30 novembre 2026, `SOC-WAZUH` et `SOC-WIN11` ont fonctionné
+simultanément sur le réseau `SOC-LAB-INT`. Depuis la VM Windows, les
+connexions TCP au manager `192.168.100.10` sur les ports `1514` et
+`1515` ont réussi.
 
-La mémoire disponible sur l’hôte de 16 Go a empêché le démarrage
-simultané des deux VM dans la configuration alors testée. L’enrôlement
-reste à vérifier lors d’une session où les deux VM peuvent fonctionner
-ensemble.
+Dans Wazuh, `SOC-WIN11` (`192.168.100.20`) apparaît sous l’ID `002`
+avec le statut `active` :
+[capture de l’agent actif](../screenshots/win11-agent-actif.png).
 
-La suite des vérifications est décrite dans le
-[plan de reprise de l’agent Windows](plan-reprise-agent-win11.md).
+Des alertes provenant de cet agent sont également visibles :
+[capture des alertes Windows reçues](../screenshots/win11-alertes-recues.png).
+Une alerte examinée porte la [règle Wazuh `60106`](../screenshots/win11-regle-60106.png)
+et l’[identifiant d’événement Windows `4624`](../screenshots/win11-evenement-4624.png).
+Son type d’ouverture de session, relevé dans le détail de l’alerte, est
+`5` (service) : elle ne démontre pas une connexion interactive.
+
+L’enrôlement de l’agent et la remontée d’alertes Windows sont donc
+validés. La stabilité de cette configuration sous une charge prolongée
+n’a pas été testée. `SOC-LINUX` était arrêté pendant cet essai pour
+limiter la consommation de mémoire de l’hôte.
 
 ## Points à vérifier ou compléter
 

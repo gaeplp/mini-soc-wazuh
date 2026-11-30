@@ -8,16 +8,15 @@ de sécurité construit avec Hyper-V et Wazuh. Il associe des tests contrôlés
 
 Le projet est en cours : quatre scénarios ont été réalisés et documentés
 sur Linux. Un outil Python/SQLite a été testé sur des données fictives et
-sur un extrait minimisé de 12 alertes du laboratoire. L’enrôlement de
-l’agent Windows et la remontée d’alertes Windows restent à valider.
+sur un extrait minimisé de 12 alertes du laboratoire. La supervision de `SOC-WIN11` a également été validée : l’agent apparaît actif dans Wazuh et des alertes Windows ont été reçues.
 
 ## Architecture du laboratoire
 
 - **Hôte :** Windows 11 avec Hyper-V, 16 Go de RAM.
 - **SOC-WAZUH :** serveur Wazuh tout-en-un sous Ubuntu Server.
 - **SOC-LINUX :** endpoint Ubuntu Server avec agent Wazuh actif.
-- **SOC-WIN11 :** endpoint Windows 11 avec agent installé ; son enrôlement
-  et la remontée d’alertes ne sont pas encore confirmés.
+- **SOC-WIN11 :** endpoint Windows 11 avec agent Wazuh actif et
+  remontée d’alertes vérifiée.
 - **Réseau :** commutateur virtuel isolé `SOC-LAB-INT`.
 
 La mémoire de l’hôte limite les combinaisons de VM pouvant fonctionner
@@ -43,7 +42,7 @@ Les risques associés et les limites des contrôles sont consignés dans le
 - [x] Agent Linux enrôlé et quatre scénarios documentés
 - [x] Investigations associées aux quatre scénarios
 - [x] Registre simplifié des risques
-- [ ] Enrôlement et remontée d’alertes de l’agent Windows à confirmer
+- [x] Enrôlement et remontée d’alertes de l’agent Windows à confirmer
 - [x] Exploitation d’un extrait minimisé d’alertes avec Python et SQLite
 - [x] Bilan rédigé dans le rapport final
 
@@ -73,5 +72,4 @@ réels. Aucun mot de passe ou autre secret ne doit être publié dans le dépôt
 
 Le [bilan du Mini-SOC](docs/rapport-final.md) récapitule les résultats
 validés, les limites des tests et les suites prioritaires. La supervision
-Linux a été testée ; l’enrôlement et la remontée d’alertes de `SOC-WIN11`
-restent à valider.
+Linux a été testée ; La supervision Linux et Windows a été vérifiée. La stabilité du fonctionnement simultané des VM sous charge prolongée reste à évaluer.

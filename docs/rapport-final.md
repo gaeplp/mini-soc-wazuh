@@ -19,6 +19,7 @@ laboratoire.
 | Groupe privilégié | L’exécution de la commande d’ajout à `sudo` a été visible dans Wazuh ; le changement de groupe a été confirmé localement. | [Scénario 03](../scenarios/03-ajout-groupe-privilegie.md) |
 | Intégrité des fichiers | La création et les modifications d’un fichier de test surveillé ont été détectées. | [Scénario 04](../scenarios/04-modification-fichier.md) |
 | Analyse locale | L’outil Python/SQLite importe, liste et résume des alertes JSONL. Un premier extrait de 12 alertes sans champs SSH a produit deux rapprochements temporels. Un second extrait de 11 alertes SSH pseudonymisées, conservant le compte, l’IP et le port source, n’a retenu que la paire de 08:58 (6,003 s) ; celle de 08:17 a été écartée car les ports diffèrent. Les 9 tests automatisés passent. | [Outil Python/SQLite](outil-alertes-sqlite.md) |
+| Supervision Windows | `SOC-WIN11` (agent `002`) a été observé `active` dans Wazuh et des alertes Windows ont été reçues, dont un événement `4624` de type `5` (service), associé à la règle Wazuh `60106`. | [Déploiement Windows](deploiement-soc-win11.md) |
 
 ## Limites
 
@@ -28,10 +29,10 @@ laboratoire.
 - L’alerte liée à l’ajout au groupe `sudo` montre l’exécution de la
   commande, mais pas à elle seule la réussite de la modification.
 - L’alerte d’intégrité examinée n’identifie pas l’auteur du changement.
-- L’agent de `SOC-WIN11` a été installé et son service local observé en
-  fonctionnement, mais **son enrôlement et la remontée d’alertes Windows
-  ne sont pas validés**. La mémoire de l’hôte a limité les essais avec
-  les deux VM nécessaires démarrées simultanément.
+- `SOC-WAZUH` et `SOC-WIN11` ont fonctionné simultanément pendant
+  l’essai, avec `SOC-LINUX` arrêté. Leur stabilité sous une charge
+  prolongée n’a pas été évaluée. L’événement Windows `4624` examiné
+  est de type `5` (service) : il ne démontre pas une connexion interactive.
 - L’outil SQLite ne conserve qu’une sélection de champs des alertes
   Wazuh. Les extraits utilisés ne contiennent pas les identifiants
   d’événements Wazuh d’origine.
@@ -46,8 +47,9 @@ laboratoire.
 
 ## Suites prioritaires
 
-1. Reprendre l’enrôlement de `SOC-WIN11` lorsque les ressources permettent
-   de faire fonctionner la VM et le serveur Wazuh ensemble.
+1. Évaluer la stabilité de `SOC-WAZUH` et `SOC-WIN11` sous une charge
+représentative, sans présenter l’essai de démarrage conjoint comme
+un test de charge.
 2. Tester plusieurs échecs SSH rapprochés et vérifier si une alerte
    corrélée est produite.
 3. Étudier une détection dédiée aux changements de groupes privilégiés
@@ -59,6 +61,5 @@ laboratoire.
 
 Le laboratoire a permis de collecter et d’analyser plusieurs types
 d’événements Linux, de conserver des preuves d’investigation et de
-relier les observations à un registre de risques. La supervision
-Windows et certaines capacités de corrélation restent des travaux à
-poursuivre, et non des résultats acquis.
+relier les observations à un registre de risques. La supervision des endpoints Linux et Windows a été vérifiée.Certaines capacités de corrélation et la stabilité sous charge prolongée restent des pistes d’amélioration, et non des résultats acquis.
+
