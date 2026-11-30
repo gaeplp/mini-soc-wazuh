@@ -50,12 +50,14 @@ Les risques associés et les limites des contrôles sont consignés dans le
 ## Outil Python et SQLite
 
 L’outil importe des alertes JSONL dans SQLite, les liste et les résume
-par règle. Il repère aussi des séquences candidates « échec SSH puis
-réussite » : deux ont été relevées dans l’extrait minimisé de 12 alertes.
-Neuf tests automatisés passent. Les alertes de cet extrait ne contiennent
-pas les champs compte, IP et port source dans la base ; ces séquences
-restent donc des pistes à vérifier dans les journaux d’origine, et non
-des connexions confirmées par l’outil.
+par règle. Il recherche aussi des séquences candidates « échec SSH puis
+réussite ». Un premier extrait minimisé de 12 alertes, sans compte, IP
+ni port source, a produit deux rapprochements temporels. Un second
+extrait de 11 alertes SSH pseudonymisées a permis de comparer ces
+champs : seule la paire de 08:58 a été retenue ; celle de 08:17 a été
+écartée car les ports sources diffèrent. Neuf tests automatisés passent.
+Ce traitement est réalisé par l’outil Python, pas par une règle de
+corrélation Wazuh, et ne démontre aucune compromission.
 
 La [documentation de l’outil Python/SQLite](docs/outil-alertes-sqlite.md)
 présente son utilisation, ses tests et ses limites.

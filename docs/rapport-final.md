@@ -18,7 +18,7 @@ laboratoire.
 | SSH : échec puis réussite | Les règles `5760` et `5715` ont permis de reconstituer une séquence d’un échec suivi d’une réussite. | [Scénario 02](../scenarios/02-succes-apres-echecs.md) |
 | Groupe privilégié | L’exécution de la commande d’ajout à `sudo` a été visible dans Wazuh ; le changement de groupe a été confirmé localement. | [Scénario 03](../scenarios/03-ajout-groupe-privilegie.md) |
 | Intégrité des fichiers | La création et les modifications d’un fichier de test surveillé ont été détectées. | [Scénario 04](../scenarios/04-modification-fichier.md) |
-| Analyse locale | L’outil Python/SQLite importe, liste et résume des alertes JSONL. Sur un extrait minimisé de 12 alertes du laboratoire, sa commande `sequences-ssh` a repéré deux séquences candidates « échec puis réussite » sur le même agent, à 36,012 s et 6,003 s d’intervalle. Les 9 tests automatisés passent. | [Outil Python/SQLite](outil-alertes-sqlite.md) |
+| Analyse locale | L’outil Python/SQLite importe, liste et résume des alertes JSONL. Un premier extrait de 12 alertes sans champs SSH a produit deux rapprochements temporels. Un second extrait de 11 alertes SSH pseudonymisées, conservant le compte, l’IP et le port source, n’a retenu que la paire de 08:58 (6,003 s) ; celle de 08:17 a été écartée car les ports diffèrent. Les 9 tests automatisés passent. | [Outil Python/SQLite](outil-alertes-sqlite.md) |
 
 ## Limites
 
@@ -32,18 +32,17 @@ laboratoire.
   fonctionnement, mais **son enrôlement et la remontée d’alertes Windows
   ne sont pas validés**. La mémoire de l’hôte a limité les essais avec
   les deux VM nécessaires démarrées simultanément.
-- L’outil SQLite conserve une sélection de champs, pas l’intégralité
-  des alertes Wazuh. L’extrait réel minimisé ne contenait pas les
-  identifiants d’événements Wazuh.
-  - Le repérage des séquences SSH est réalisé par l’outil Python, **pas par
-  une règle de corrélation Wazuh**. Les données importées ne permettent
-  pas de confirmer que les événements rapprochés concernent le même
-  compte ou la même connexion SSH.
-  - L’outil compare désormais le compte, l’adresse et le port source lorsqu’ils
-  sont présents dans les deux alertes. Des valeurs renseignées et différentes
-  empêchent leur rapprochement. Les 12 alertes minimisées importées auparavant
-  ne contiennent pas ces champs : leurs deux séquences SSH restent des pistes
-  d’investigation, et non des connexions confirmées par l’outil.
+- L’outil SQLite ne conserve qu’une sélection de champs des alertes
+  Wazuh. Les extraits utilisés ne contiennent pas les identifiants
+  d’événements Wazuh d’origine.
+- Le rapprochement SSH est réalisé par l’outil Python, **pas par une
+  règle de corrélation Wazuh**. Le premier extrait de 12 alertes,
+  dépourvu de compte, d’IP et de port source, ne permettait que des
+  rapprochements temporels sur le même agent.
+- Le second extrait de 11 alertes conserve ces trois champs sous forme
+  pseudonymisée : ils concordent pour la paire de 08:58, tandis que
+  les ports diffèrent pour celle de 08:17. Ce recoupement renforce
+  l’analyse de 08:58, mais ne démontre aucune compromission.
 
 ## Suites prioritaires
 

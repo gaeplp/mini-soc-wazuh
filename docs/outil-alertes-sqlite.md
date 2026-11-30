@@ -121,3 +121,22 @@ Dans la base temporaire examinée, le comptage est `(12, 0, 0, 0)` :
 12 alertes au total, mais aucune avec un compte, une IP ou un port
 source renseigné. Les séquences repérées dans cette base restent donc
 fondées sur l’agent et la proximité temporelle.
+
+### Vérification avec les champs SSH conservés
+
+Un second extrait, distinct du premier, a été préparé à partir de 11
+alertes SSH du laboratoire (règles `5760` et `5715`). Les comptes,
+adresses IP et ports sources ont été pseudonymisés de manière cohérente :
+une même valeur d’origine conserve le même pseudonyme dans les alertes.
+L’extrait et sa base SQLite restent hors du dépôt.
+
+Après import dans une nouvelle base, la commande `sequences-ssh` ne
+retient que la séquence du 6 novembre 2026 à 08:58:08.743 UTC
+(échec), suivie d’une réussite à 08:58:14.746 UTC, soit 6,003 s.
+Le compte, l’adresse IP et le port source concordent pour cette paire.
+
+La paire précédemment repérée vers 08:17–08:18 UTC est écartée :
+les ports sources sont différents. L’ancien extrait de 12 alertes,
+dépourvu de ces champs, ne permettait pas de faire cette distinction.
+Ce rapprochement est produit par l’outil Python ; aucune alerte de
+corrélation Wazuh ni compromission n’est revendiquée.
