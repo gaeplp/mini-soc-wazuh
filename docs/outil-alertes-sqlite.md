@@ -50,23 +50,27 @@ conservant deux événements distincts ayant les mêmes champs affichés.
 Sans `id`, il utilise une clé calculée à partir des champs conservés :
 deux événements distincts ayant exactement ces mêmes champs peuvent
 encore être confondus.
-Un quatrième test vérifie le comptage des alertes par règle.
+Neuf tests automatisés passent. Ils couvrent notamment l’import, la
+déduplication, le résumé par règle et le rapprochement d’alertes SSH
+avec des comptes et des sources fictifs.
 
 ## Limites et précautions
 
-L’outil est un prototype de consultation locale : il ne collecte pas
-directement les alertes du serveur Wazuh et ne remplace pas son tableau
-de bord. Les tests réalisés utilisent uniquement des données fictives ;
-ils ne valident pas encore l’import d’un export réel du laboratoire.
+L’outil est une consultation locale : il ne collecte pas directement
+les alertes du serveur Wazuh et ne remplace pas son tableau de bord.
+Les tests automatisés utilisent des données fictives. Un essai distinct
+a validé l’import et la consultation d’un extrait minimisé de 12 alertes
+du laboratoire, sans valider l’import exhaustif d’alertes Wazuh.
 
 Avant d’utiliser un export réel, examiner et anonymiser ses données.
 Ne publier dans le dépôt ni journaux bruts, ni identifiants sensibles,
 ni base SQLite contenant des alertes réelles.
 
-Le nouveau schéma SQLite n’est pas compatible avec les bases créées par
-l’ancienne version de l’outil. Conserver ces bases et utiliser un nouveau
-chemin `--db` pour les prochains imports ; aucune migration automatique
-n’est réalisée.
+Les bases créées avant l’introduction de `cle_evenement` ne sont pas
+compatibles avec le schéma actuel : il faut les conserver et utiliser
+une nouvelle base. Pour les bases qui possèdent déjà `cle_evenement`,
+l’outil ajoute automatiquement les colonnes SSH manquantes. Cette
+modification du schéma n’enrichit pas les alertes déjà importées.
 
 ## Essai avec des alertes du laboratoire
 
@@ -112,3 +116,8 @@ python src/alertes_sqlite.py --db "$env:TEMP\mini-soc-alertes-v2-20261113-092859
 Lorsque les alertes contiennent un compte (dstuser), une adresse source (srcip) et un port source (srcport), l’outil compare ces champs. Deux valeurs renseignées et différentes empêchent le rapprochement. Si un champ manque dans l’une des alertes, la séquence peut encore être affichée : elle reste alors une piste à vérifier dans les journaux d’origine.
 
 Les bases SQLite créées par la version précédente reçoivent les nouvelles colonnes, mais les alertes déjà importées ne sont pas enrichies rétroactivement. Les 12 alertes minimisées du premier essai ne permettent donc pas, à elles seules, de valider cette comparaison. Les tests automatisés couvrent les cas de comptes différents et de sources identiques ou différentes.
+
+Dans la base temporaire examinée, le comptage est `(12, 0, 0, 0)` :
+12 alertes au total, mais aucune avec un compte, une IP ou un port
+source renseigné. Les séquences repérées dans cette base restent donc
+fondées sur l’agent et la proximité temporelle.

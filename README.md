@@ -6,9 +6,10 @@ Ce projet personnel est un laboratoire de supervision et d’investigation
 de sécurité construit avec Hyper-V et Wazuh. Il associe des tests contrôlés
 à une démarche simplifiée de gestion des risques.
 
-Le projet est en cours : les scénarios documentés ont été réalisés sur
-Linux. La supervision de Windows et l’exploitation des événements avec
-Python et SQLite restent à valider ou à développer.
+Le projet est en cours : quatre scénarios ont été réalisés et documentés
+sur Linux. Un outil Python/SQLite a été testé sur des données fictives et
+sur un extrait minimisé de 12 alertes du laboratoire. L’enrôlement de
+l’agent Windows et la remontée d’alertes Windows restent à valider.
 
 ## Architecture du laboratoire
 
@@ -43,13 +44,18 @@ Les risques associés et les limites des contrôles sont consignés dans le
 - [x] Investigations associées aux quatre scénarios
 - [x] Registre simplifié des risques
 - [ ] Enrôlement et remontée d’alertes de l’agent Windows à confirmer
-- [ ] Exploitation des événements avec Python et SQLite
-- [ ] Rapport final
+- [x] Exploitation d’un extrait minimisé d’alertes avec Python et SQLite
+- [x] Bilan rédigé dans le rapport final
 
 ## Outil Python et SQLite
 
-Un prototype permet d’importer des alertes fictives et de les consulter
-dans une base SQLite, avec un filtre par agent.
+L’outil importe des alertes JSONL dans SQLite, les liste et les résume
+par règle. Il repère aussi des séquences candidates « échec SSH puis
+réussite » : deux ont été relevées dans l’extrait minimisé de 12 alertes.
+Neuf tests automatisés passent. Les alertes de cet extrait ne contiennent
+pas les champs compte, IP et port source dans la base ; ces séquences
+restent donc des pistes à vérifier dans les journaux d’origine, et non
+des connexions confirmées par l’outil.
 
 La [documentation de l’outil Python/SQLite](docs/outil-alertes-sqlite.md)
 présente son utilisation, ses tests et ses limites.
